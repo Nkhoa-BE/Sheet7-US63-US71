@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Check-in/Check-out - Hệ thống KTX</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🏢 Hệ thống Quản lý Ký túc xá</h1>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('checkin')">📋 Check-in (US63)</button>
+      <button class="tab" onclick="showTab('checkout')">📤 Check-out (US64)</button>
+      <button class="tab" onclick="showTab('staff')">👥 Hỗ trợ nhân viên (US65)</button>
+      <button class="tab" onclick="showTab('report')">📊 Báo cáo (US66)</button>
+    </div>
+
+    <!-- Check-in -->
+    <div id="checkin" class="content-panel active">
+      <h2>✅ Quản lý Check-in sinh viên</h2>
+
+      <div class="search-section">
+        <h3>🔍 Tìm kiếm sinh viên</h3>
+        <div class="search-group">
+          <div class="form-group">
+            <label>Mã sinh viên</label>
+            <input type="text" id="searchMSSV" placeholder="Nhập mã sinh viên...">
+          </div>
+          <div class="form-group">
+            <label>Họ tên</label>
+            <input type="text" placeholder="Nhập họ tên...">
+          </div>
+          <div class="form-group">
+            <label>Trạng thái</label>
+            <select>
+              <option value="">Tất cả</option>
+              <option value="pending">Chờ check-in</option>
+              <option value="checkedin">Đã check-in</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="searchStudent()">🔎 Tìm kiếm</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><h3>Chờ check-in</h3><div class="number">24</div></div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #28a745, #20c997);"><h3>Đã check-in hôm nay</h3><div class="number">15</div></div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #2196f3, #17a2b8);"><h3>Tổng sinh viên</h3><div class="number">2847</div></div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th>
+              <th>Họ tên</th>
+              <th>Phòng đăng ký</th>
+              <th>Ngày check-in</th>
+              <th>Ưu tiên</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SV20210001</td>
+              <td>Nguyễn Văn An</td>
+              <td>A101</td>
+              <td>09/11/2025</td>
+              <td><span class="status-badge status-cao">Cao</span></td>
+              <td>Chờ check-in</td>
+              <td><button class="btn btn-success btn-small" onclick="openCheckinModal('SV20210001','Nguyễn Văn An','A101')">✓ Check-in</button></td>
+            </tr>
+            <tr>
+              <td>SV20210045</td>
+              <td>Trần Thị Bình</td>
+              <td>B205</td>
+              <td>09/11/2025</td>
+              <td><span class="status-badge status-cao">Cao</span></td>
+              <td>Chờ check-in</td>
+              <td><button class="btn btn-success btn-small" onclick="openCheckinModal('SV20210045','Trần Thị Bình','B205')">✓ Check-in</button></td>
+            </tr>
+            <tr>
+              <td>SV20210089</td>
+              <td>Lê Minh Cường</td>
+              <td>A305</td>
+              <td>08/11/2025</td>
+              <td><span class="status-badge status-trung-binh">Trung bình</span></td>
+              <td>Đã check-in</td>
+              <td><button class="btn btn-secondary btn-small" disabled>Đã xử lý</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Check-out -->
+    <div id="checkout" class="content-panel">
+      <h2>📤 Quản lý Check-out sinh viên</h2>
+
+      <div class="search-section">
+        <h3>🔍 Tìm kiếm sinh viên</h3>
+        <div class="search-group">
+          <div class="form-group"><label>Mã sinh viên</label><input type="text" placeholder="Nhập mã sinh viên..."></div>
+          <div class="form-group"><label>Phòng hiện tại</label><input type="text" placeholder="Nhập số phòng..."></div>
+          <div class="form-group"><label>Trạng thái</label>
+            <select>
+              <option value="">Tất cả</option>
+              <option value="registered">Đã đăng ký checkout</option>
+              <option value="completed">Đã checkout</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn">🔎 Tìm kiếm</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th>
+              <th>Họ tên</th>
+              <th>Phòng hiện tại</th>
+              <th>Ngày check-out dự kiến</th>
+              <th>Trạng thái phòng</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SV20190123</td>
+              <td>Phạm Thị Dung</td>
+              <td>C102</td>
+              <td>10/11/2025</td>
+              <td>Chờ kiểm tra</td>
+              <td><button class="btn btn-danger btn-small" onclick="openCheckoutModal('SV20190123','Phạm Thị Dung','C102')">✓ Check-out</button></td>
+            </tr>
+            <tr>
+              <td>SV20190234</td>
+              <td>Hoàng Văn Tuấn</td>
+              <td>A201</td>
+              <td>09/11/2025</td>
+              <td>Chờ kiểm tra</td>
+              <td><button class="btn btn-danger btn-small" onclick="openCheckoutModal('SV20190234','Hoàng Văn Tuấn','A201')">✓ Check-out</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Hỗ trợ nhân viên -->
+    <div id="staff" class="content-panel">
+      <h2>👥 Hỗ trợ Check-in/Check-out cho nhân viên</h2>
+
+      <div class="search-section">
+        <h3>🆘 Yêu cầu hỗ trợ</h3>
+        <div class="form-group">
+          <label>Mã sinh viên cần hỗ trợ</label>
+          <input type="text" id="supportMSSV" placeholder="Nhập mã sinh viên...">
+        </div>
+        <div class="form-group">
+          <label>Loại hỗ trợ</label>
+          <select id="supportType">
+            <option value="checkin">Check-in hộ</option>
+            <option value="checkout">Check-out hộ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Lý do</label>
+          <input type="text" id="supportReason" placeholder="Sinh viên quên mật khẩu, không có điện thoại...">
+        </div>
+        <button class="btn" onclick="processSupport()">🔄 Xử lý hỗ trợ</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Mã SV</th>
+              <th>Họ tên</th>
+              <th>Loại hỗ trợ</th>
+              <th>Nhân viên</th>
+              <th>Lý do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>09/11/2025 09:30</td><td>SV20210078</td><td>Vũ Thị Mai</td><td>Check-in hộ</td><td>NV001 - Nguyễn Văn A</td><td>Sinh viên quên mật khẩu</td></tr>
+            <tr><td>08/11/2025 15:20</td><td>SV20200145</td><td>Đỗ Minh Tuấn</td><td>Check-out hộ</td><td>NV002 - Trần Thị B</td><td>Không có điện thoại</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Báo cáo -->
+    <div id="report" class="content-panel">
+      <h2>📊 Báo cáo Check-in/Check-out</h2>
+      <div class="search-section">
+        <h3>⚙️ Tùy chọn báo cáo</h3>
+        <div class="search-group">
+          <div class="form-group"><label>Loại báo cáo</label>
+            <select id="reportType"><option value="daily">Theo ngày</option><option value="weekly">Theo tuần</option><option value="monthly">Theo tháng</option></select>
+          </div>
+          <div class="form-group"><label>Từ ngày</label><input type="date" value="2025-11-01"></div>
+          <div class="form-group"><label>Đến ngày</label><input type="date" value="2025-11-09"></div>
+          <div class="form-group"><label>Khu KTX</label>
+            <select><option value="">Tất cả</option><option value="A">Khu A</option><option value="B">Khu B</option><option value="C">Khu C</option></select>
+          </div>
+        </div>
+        <button class="btn">📊 Xem báo cáo</button>
+        <button class="btn btn-success" onclick="exportReport()">📥 Xuất Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
